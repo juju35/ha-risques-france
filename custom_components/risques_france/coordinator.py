@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
@@ -18,7 +18,7 @@ from homeassistant.util import dt as dt_util
 
 from . import analysis
 from .api import GeorisquesApi, GeorisquesError, GeorisquesNotFound
-from .const import CONF_RADIUS, DEFAULT_RADIUS, DOMAIN, UPDATE_INTERVAL
+from .const import CONF_RADIUS, DEFAULT_RADIUS, DOMAIN, KEPT, RETRY_INTERVAL, UPDATE_INTERVAL
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -58,6 +58,10 @@ class RisquesCoordinator(DataUpdateCoordinator[RisquesData]):
         self.radius: float = entry.options.get(CONF_RADIUS, DEFAULT_RADIUS)
         self._store = store_of(hass, entry.entry_id)
         self._done: set[str] = set()
+        self._read_at: datetime | None = None
+        # The readings that failed in a row, wholly or in part.
+        self._misses = 0
+        self._missed = False
 
     async def async_load(self) -> None:
         """Read the orders said declared."""
@@ -69,9 +73,30 @@ class RisquesCoordinator(DataUpdateCoordinator[RisquesData]):
             return read(await ask())
         except GeorisquesError as err:
             _LOGGER.debug("Géorisques: %s", err)
+            self._missed = True
             return before
 
     async def _async_update_data(self) -> RisquesData:
+        self._missed = False
+        try:
+            data = await self._async_read()
+            self._read_at = dt_util.utcnow()
+        except UpdateFailed as err:
+            self._missed = True
+            if self._read_at is None or dt_util.utcnow() - self._read_at >= KEPT:
+                raise
+            _LOGGER.debug("%s: what was known is kept", err)
+            data = self.data
+        finally:
+            self._misses = self._misses + 1 if self._missed else 0
+            self.update_interval = (
+                min(RETRY_INTERVAL * 2 ** min(self._misses - 1, 5), UPDATE_INTERVAL)
+                if self._misses
+                else UPDATE_INTERVAL
+            )
+        return data
+
+    async def _async_read(self) -> RisquesData:
         here = self.latitude, self.longitude
         try:
             report = await self.api.async_report(*here)

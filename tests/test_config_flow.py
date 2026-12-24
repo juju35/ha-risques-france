@@ -30,7 +30,12 @@ async def test_a_place_is_added(hass: HomeAssistant, georisques) -> None:
 
 @pytest.mark.parametrize(
     ("status", "errors"),
-    [(404, {"location": "not_in_france"}), (400, {"location": "not_in_france"}), (500, {"base": "cannot_connect"})],
+    [
+        (404, {"location": "not_in_france"}),
+        (400, {"location": "not_in_france"}),
+        (403, {"base": "cannot_connect"}),
+        (500, {"base": "cannot_connect"}),
+    ],
 )
 async def test_what_is_wrong_is_told(hass: HomeAssistant, georisques, status: int, errors: dict) -> None:
     georisques.status["*"] = status

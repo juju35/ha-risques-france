@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- When Géorisques does not answer, the sensors keep what was known for two days, and it is asked again after 30 minutes, then less and less often; they were unavailable for 12 hours
+- An answer refused by Géorisques is no longer taken for a place without clay
+- Cards: the header is easier to read over the hills
+
 ## 1.0.0 - 2026-12-24
 
 ### Features

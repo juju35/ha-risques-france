@@ -2,6 +2,7 @@
   "domain": "risques_france",
   "name": "Risques France",
   "after_dependencies": ["lovelace"],
+  "categories": ["weather_alerts.public_warnings"],
   "codeowners": ["@juju35"],
   "config_flow": true,
   "dependencies": ["frontend", "http"],
