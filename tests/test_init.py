@@ -14,6 +14,7 @@ from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
 from custom_components.risques_france.api import GeorisquesApi, GeorisquesError
+from custom_components.risques_france.const import UPDATE_INTERVAL
 from custom_components.risques_france.diagnostics import async_get_config_entry_diagnostics
 
 from .common import entry_of, fr, order, setup
@@ -93,6 +94,36 @@ async def test_a_part_that_fails_keeps_what_was_known(hass: HomeAssistant, geori
     await coordinator.async_refresh()
     await hass.async_block_till_done()
     assert state(hass, "clay").state == "none"
+
+
+async def test_what_was_known_stays_a_while(hass: HomeAssistant, georisques, freezer) -> None:
+    coordinator = await setup(hass, entry_of())
+    assert coordinator.update_interval == UPDATE_INTERVAL
+    georisques.status["*"] = 503
+    waits = []
+    for _ in range(6):
+        freezer.tick(coordinator.update_interval)
+        await coordinator.async_refresh()
+        waits.append(coordinator.update_interval / timedelta(minutes=30))
+    await hass.async_block_till_done()
+    assert waits == [1, 2, 4, 8, 16, 24]
+    assert state(hass, "clay").state == "high"
+    freezer.tick(timedelta(days=2))
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert state(hass, "clay").state == "unavailable"
+    georisques.status.clear()
+    await coordinator.async_refresh()
+    assert coordinator.update_interval == UPDATE_INTERVAL
+    # A part that fails is asked again soon too, and a refusal is not « no clay ».
+    georisques.status = {"rga": 403}
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert (state(hass, "clay").state, state(hass, "flood").state) == ("high", "address")
+    assert coordinator.update_interval < UPDATE_INTERVAL
+    georisques.status.clear()
+    await coordinator.async_refresh()
+    assert coordinator.update_interval == UPDATE_INTERVAL
 
 
 async def test_down_then_back(hass: HomeAssistant, georisques) -> None:

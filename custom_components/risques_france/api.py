@@ -20,7 +20,11 @@ class GeorisquesError(Exception):
 
 
 class GeorisquesNotFound(GeorisquesError):
-    """Géorisques knows nothing of this place, or refuses the question."""
+    """Géorisques knows nothing of this place."""
+
+
+class GeorisquesRefused(GeorisquesError):
+    """Géorisques does not accept the question."""
 
 
 class GeorisquesApi:
@@ -34,8 +38,10 @@ class GeorisquesApi:
         # The errors of aiohttp hold the address asked, with the coordinates of the home: none goes further.
         try:
             async with self._session.get(f"{self._url}/{path}", params=params, timeout=TIMEOUT) as answer:
-                if 400 <= answer.status < 500 and answer.status not in (408, 429):
-                    raise GeorisquesNotFound(f"{path}: HTTP {answer.status}")
+                if answer.status == 404:
+                    raise GeorisquesNotFound(f"{path}: HTTP 404")
+                if answer.status in (400, 422):
+                    raise GeorisquesRefused(f"{path}: HTTP {answer.status}")
                 if answer.status != 200:
                     raise GeorisquesError(f"{path}: HTTP {answer.status}")
                 body = await answer.content.read(MAX_JSON + 1)

@@ -1,6 +1,7 @@
 {
   "name": "Risques France",
   "content_in_root": false,
+  "country": ["FR"],
   "render_readme": true,
   "zip_release": true,
   "filename": "risques_france.zip",

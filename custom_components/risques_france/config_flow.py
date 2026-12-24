@@ -19,7 +19,7 @@ from homeassistant.helpers.selector import (
 )
 
 from .analysis import commune_of
-from .api import GeorisquesApi, GeorisquesError, GeorisquesNotFound
+from .api import GeorisquesApi, GeorisquesError, GeorisquesNotFound, GeorisquesRefused
 from .const import CONF_RADIUS, DEFAULT_RADIUS, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -51,7 +51,7 @@ class RisquesConfigFlow(ConfigFlow, domain=DOMAIN):
             report = await GeorisquesApi(async_get_clientsession(self.hass)).async_report(
                 place[CONF_LATITUDE], place[CONF_LONGITUDE]
             )
-        except GeorisquesNotFound:
+        except (GeorisquesNotFound, GeorisquesRefused):
             return "", {CONF_LOCATION: "not_in_france"}
         except GeorisquesError as err:
             _LOGGER.debug("Géorisques: %s", err)

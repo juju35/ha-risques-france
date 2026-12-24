@@ -14,6 +14,7 @@ _.async_step_user  # unused method (custom_components/risques_france/config_flow
 _.async_step_reconfigure  # unused method (custom_components/risques_france/config_flow.py:83)
 _.async_step_init  # unused method (custom_components/risques_france/config_flow.py:99)
 _._async_update_data  # unused method (custom_components/risques_france/coordinator.py:74)
+_.update_interval  # unused attribute (custom_components/risques_france/coordinator.py:92)
 async_get_config_entry_diagnostics  # unused function (custom_components/risques_france/diagnostics.py:13)
 _._attr_translation_key  # unused attribute (custom_components/risques_france/entity.py:20)
 _._attr_unique_id  # unused attribute (custom_components/risques_france/entity.py:21)
