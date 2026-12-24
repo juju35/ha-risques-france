@@ -1,0 +1,100 @@
+{
+  "title": "Risques France",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Platsen",
+        "description": "Ditt hem eller en annan plats i Frankrike. Koordinaterna skickas till Géorisques, franska statens tjänst om risker, som ger kommunen och dess risker.",
+        "data": {
+          "location": "Plats"
+        }
+      },
+      "reconfigure": {
+        "title": "Byt plats",
+        "description": "Ditt hem eller en annan plats i Frankrike. Koordinaterna skickas till Géorisques, franska statens tjänst om risker, som ger kommunen och dess risker.",
+        "data": {
+          "location": "Plats"
+        }
+      }
+    },
+    "error": {
+      "not_in_france": "Géorisques känner ingen kommun där: tjänsten täcker bara Frankrike.",
+      "cannot_connect": "Géorisques kan inte nås. Försök igen senare."
+    },
+    "abort": {
+      "already_configured": "Den här platsen är redan inställd.",
+      "reconfigure_successful": "Platsen har bytts."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Industrianläggningar",
+        "data": {
+          "radius": "Radie"
+        },
+        "data_description": {
+          "radius": "Anläggningar längre bort utelämnas."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "claim": {
+        "name": "Skada att anmäla"
+      }
+    },
+    "button": {
+      "claim_done": {
+        "name": "Skada anmäld"
+      }
+    },
+    "sensor": {
+      "clay": {
+        "name": "Lera",
+        "state": {
+          "none": "Inte utsatt",
+          "low": "Låg utsatthet",
+          "medium": "Medelhög utsatthet",
+          "high": "Hög utsatthet"
+        }
+      },
+      "flood": {
+        "name": "Översvämning",
+        "state": {
+          "none": "Ingen känd risk",
+          "commune": "I kommunen",
+          "address": "På adressen"
+        }
+      },
+      "radon": {
+        "name": "Radon",
+        "state": {
+          "low": "Låg potential",
+          "medium": "Medelhög potential",
+          "high": "Hög potential"
+        }
+      },
+      "seismic": {
+        "name": "Jordbävningar",
+        "state": {
+          "very_low": "Mycket svag",
+          "low": "Svag",
+          "moderate": "Måttlig",
+          "medium": "Medel",
+          "strong": "Stark"
+        }
+      },
+      "other_risks": {
+        "name": "Andra risker"
+      },
+      "industrial_sites": {
+        "name": "Industrianläggningar"
+      },
+      "disaster_orders": {
+        "name": "Beslut om naturkatastrof"
+      }
+    }
+  }
+}

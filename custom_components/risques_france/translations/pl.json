@@ -1,0 +1,100 @@
+{
+  "title": "Risques France",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Miejsce",
+        "description": "Twój dom lub inne miejsce we Francji. Współrzędne są wysyłane do Géorisques, serwisu państwa francuskiego o zagrożeniach, który podaje gminę i jej zagrożenia.",
+        "data": {
+          "location": "Miejsce"
+        }
+      },
+      "reconfigure": {
+        "title": "Zmień miejsce",
+        "description": "Twój dom lub inne miejsce we Francji. Współrzędne są wysyłane do Géorisques, serwisu państwa francuskiego o zagrożeniach, który podaje gminę i jej zagrożenia.",
+        "data": {
+          "location": "Miejsce"
+        }
+      }
+    },
+    "error": {
+      "not_in_france": "Géorisques nie zna tam żadnej gminy: obejmuje tylko Francję.",
+      "cannot_connect": "Géorisques jest niedostępny. Spróbuj później."
+    },
+    "abort": {
+      "already_configured": "To miejsce jest już skonfigurowane.",
+      "reconfigure_successful": "Miejsce zostało zmienione."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zakłady przemysłowe",
+        "data": {
+          "radius": "Promień"
+        },
+        "data_description": {
+          "radius": "Dalsze zakłady są pomijane."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "claim": {
+        "name": "Szkoda do zgłoszenia"
+      }
+    },
+    "button": {
+      "claim_done": {
+        "name": "Szkoda zgłoszona"
+      }
+    },
+    "sensor": {
+      "clay": {
+        "name": "Gliny",
+        "state": {
+          "none": "Brak narażenia",
+          "low": "Małe narażenie",
+          "medium": "Średnie narażenie",
+          "high": "Duże narażenie"
+        }
+      },
+      "flood": {
+        "name": "Powódź",
+        "state": {
+          "none": "Brak znanego ryzyka",
+          "commune": "W gminie",
+          "address": "Pod adresem"
+        }
+      },
+      "radon": {
+        "name": "Radon",
+        "state": {
+          "low": "Mały potencjał",
+          "medium": "Średni potencjał",
+          "high": "Duży potencjał"
+        }
+      },
+      "seismic": {
+        "name": "Trzęsienia ziemi",
+        "state": {
+          "very_low": "Bardzo słaba",
+          "low": "Słaba",
+          "moderate": "Umiarkowana",
+          "medium": "Średnia",
+          "strong": "Silna"
+        }
+      },
+      "other_risks": {
+        "name": "Inne zagrożenia"
+      },
+      "industrial_sites": {
+        "name": "Zakłady przemysłowe"
+      },
+      "disaster_orders": {
+        "name": "Dekrety o klęskach żywiołowych"
+      }
+    }
+  }
+}

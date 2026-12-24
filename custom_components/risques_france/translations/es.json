@@ -1,0 +1,100 @@
+{
+  "title": "Risques France",
+  "config": {
+    "step": {
+      "user": {
+        "title": "El lugar",
+        "description": "Su casa u otro lugar de Francia. Sus coordenadas se envían a Géorisques, el servicio del Estado francés sobre los riesgos, que da el municipio y sus riesgos.",
+        "data": {
+          "location": "Lugar"
+        }
+      },
+      "reconfigure": {
+        "title": "Cambiar el lugar",
+        "description": "Su casa u otro lugar de Francia. Sus coordenadas se envían a Géorisques, el servicio del Estado francés sobre los riesgos, que da el municipio y sus riesgos.",
+        "data": {
+          "location": "Lugar"
+        }
+      }
+    },
+    "error": {
+      "not_in_france": "Géorisques no conoce ningún municipio ahí: solo cubre Francia.",
+      "cannot_connect": "No se puede contactar con Géorisques. Inténtelo más tarde."
+    },
+    "abort": {
+      "already_configured": "Este lugar ya está configurado.",
+      "reconfigure_successful": "Se ha cambiado el lugar."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Sitios industriales",
+        "data": {
+          "radius": "Radio"
+        },
+        "data_description": {
+          "radius": "Los sitios más lejanos se dejan fuera."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "claim": {
+        "name": "Siniestro por declarar"
+      }
+    },
+    "button": {
+      "claim_done": {
+        "name": "Siniestro declarado"
+      }
+    },
+    "sensor": {
+      "clay": {
+        "name": "Arcillas",
+        "state": {
+          "none": "No expuesto",
+          "low": "Exposición baja",
+          "medium": "Exposición media",
+          "high": "Exposición alta"
+        }
+      },
+      "flood": {
+        "name": "Inundación",
+        "state": {
+          "none": "Sin riesgo conocido",
+          "commune": "En el municipio",
+          "address": "En la dirección"
+        }
+      },
+      "radon": {
+        "name": "Radón",
+        "state": {
+          "low": "Potencial bajo",
+          "medium": "Potencial medio",
+          "high": "Potencial alto"
+        }
+      },
+      "seismic": {
+        "name": "Seísmos",
+        "state": {
+          "very_low": "Muy baja",
+          "low": "Baja",
+          "moderate": "Moderada",
+          "medium": "Media",
+          "strong": "Fuerte"
+        }
+      },
+      "other_risks": {
+        "name": "Otros riesgos"
+      },
+      "industrial_sites": {
+        "name": "Sitios industriales"
+      },
+      "disaster_orders": {
+        "name": "Decretos de catástrofe natural"
+      }
+    }
+  }
+}

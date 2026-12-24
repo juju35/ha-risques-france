@@ -1,0 +1,100 @@
+{
+  "title": "Risques France",
+  "config": {
+    "step": {
+      "user": {
+        "title": "A hely",
+        "description": "Az otthona vagy egy másik hely Franciaországban. A koordinátákat a Géorisques, a francia állam kockázati szolgálata kapja meg, amely megadja a települést és kockázatait.",
+        "data": {
+          "location": "Hely"
+        }
+      },
+      "reconfigure": {
+        "title": "Hely módosítása",
+        "description": "Az otthona vagy egy másik hely Franciaországban. A koordinátákat a Géorisques, a francia állam kockázati szolgálata kapja meg, amely megadja a települést és kockázatait.",
+        "data": {
+          "location": "Hely"
+        }
+      }
+    },
+    "error": {
+      "not_in_france": "A Géorisques ott nem ismer települést: csak Franciaországot fedi le.",
+      "cannot_connect": "A Géorisques nem érhető el. Próbálja később."
+    },
+    "abort": {
+      "already_configured": "Ez a hely már be van állítva.",
+      "reconfigure_successful": "A hely módosult."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ipari létesítmények",
+        "data": {
+          "radius": "Sugár"
+        },
+        "data_description": {
+          "radius": "A távolabbi létesítmények kimaradnak."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "claim": {
+        "name": "Bejelentendő kár"
+      }
+    },
+    "button": {
+      "claim_done": {
+        "name": "Kár bejelentve"
+      }
+    },
+    "sensor": {
+      "clay": {
+        "name": "Agyagtalaj",
+        "state": {
+          "none": "Nem érintett",
+          "low": "Alacsony kitettség",
+          "medium": "Közepes kitettség",
+          "high": "Magas kitettség"
+        }
+      },
+      "flood": {
+        "name": "Árvíz",
+        "state": {
+          "none": "Nincs ismert kockázat",
+          "commune": "A településen",
+          "address": "A címen"
+        }
+      },
+      "radon": {
+        "name": "Radon",
+        "state": {
+          "low": "Alacsony potenciál",
+          "medium": "Közepes potenciál",
+          "high": "Magas potenciál"
+        }
+      },
+      "seismic": {
+        "name": "Földrengések",
+        "state": {
+          "very_low": "Nagyon gyenge",
+          "low": "Gyenge",
+          "moderate": "Mérsékelt",
+          "medium": "Közepes",
+          "strong": "Erős"
+        }
+      },
+      "other_risks": {
+        "name": "Egyéb kockázatok"
+      },
+      "industrial_sites": {
+        "name": "Ipari létesítmények"
+      },
+      "disaster_orders": {
+        "name": "Természeti katasztrófa rendeletek"
+      }
+    }
+  }
+}

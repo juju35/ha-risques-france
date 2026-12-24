@@ -1,0 +1,100 @@
+{
+  "title": "Risques France",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Der Ort",
+        "description": "Ihr Zuhause oder ein anderer Ort in Frankreich. Die Koordinaten gehen an Géorisques, den Risikodienst des französischen Staates, der die Gemeinde und ihre Risiken liefert.",
+        "data": {
+          "location": "Ort"
+        }
+      },
+      "reconfigure": {
+        "title": "Ort ändern",
+        "description": "Ihr Zuhause oder ein anderer Ort in Frankreich. Die Koordinaten gehen an Géorisques, den Risikodienst des französischen Staates, der die Gemeinde und ihre Risiken liefert.",
+        "data": {
+          "location": "Ort"
+        }
+      }
+    },
+    "error": {
+      "not_in_france": "Géorisques kennt dort keine Gemeinde: Der Dienst deckt nur Frankreich ab.",
+      "cannot_connect": "Géorisques ist nicht erreichbar. Versuchen Sie es später erneut."
+    },
+    "abort": {
+      "already_configured": "Dieser Ort ist bereits eingerichtet.",
+      "reconfigure_successful": "Der Ort wurde geändert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Industriestandorte",
+        "data": {
+          "radius": "Umkreis"
+        },
+        "data_description": {
+          "radius": "Weiter entfernte Standorte werden weggelassen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "claim": {
+        "name": "Schaden zu melden"
+      }
+    },
+    "button": {
+      "claim_done": {
+        "name": "Schaden gemeldet"
+      }
+    },
+    "sensor": {
+      "clay": {
+        "name": "Tonböden",
+        "state": {
+          "none": "Nicht betroffen",
+          "low": "Geringe Gefährdung",
+          "medium": "Mittlere Gefährdung",
+          "high": "Hohe Gefährdung"
+        }
+      },
+      "flood": {
+        "name": "Hochwasser",
+        "state": {
+          "none": "Kein bekanntes Risiko",
+          "commune": "In der Gemeinde",
+          "address": "An der Adresse"
+        }
+      },
+      "radon": {
+        "name": "Radon",
+        "state": {
+          "low": "Geringes Potenzial",
+          "medium": "Mittleres Potenzial",
+          "high": "Hohes Potenzial"
+        }
+      },
+      "seismic": {
+        "name": "Erdbeben",
+        "state": {
+          "very_low": "Sehr gering",
+          "low": "Gering",
+          "moderate": "Mäßig",
+          "medium": "Mittel",
+          "strong": "Stark"
+        }
+      },
+      "other_risks": {
+        "name": "Andere Risiken"
+      },
+      "industrial_sites": {
+        "name": "Industriestandorte"
+      },
+      "disaster_orders": {
+        "name": "Naturkatastrophen-Erlasse"
+      }
+    }
+  }
+}

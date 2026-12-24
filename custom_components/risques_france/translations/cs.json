@@ -1,0 +1,100 @@
+{
+  "title": "Risques France",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Místo",
+        "description": "Váš domov nebo jiné místo ve Francii. Souřadnice se posílají službě Géorisques, službě francouzského státu o rizicích, která udává obec a její rizika.",
+        "data": {
+          "location": "Místo"
+        }
+      },
+      "reconfigure": {
+        "title": "Změnit místo",
+        "description": "Váš domov nebo jiné místo ve Francii. Souřadnice se posílají službě Géorisques, službě francouzského státu o rizicích, která udává obec a její rizika.",
+        "data": {
+          "location": "Místo"
+        }
+      }
+    },
+    "error": {
+      "not_in_france": "Géorisques tam nezná žádnou obec: pokrývá jen Francii.",
+      "cannot_connect": "Géorisques je nedostupný. Zkuste to později."
+    },
+    "abort": {
+      "already_configured": "Toto místo je už nastavené.",
+      "reconfigure_successful": "Místo bylo změněno."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Průmyslové areály",
+        "data": {
+          "radius": "Poloměr"
+        },
+        "data_description": {
+          "radius": "Vzdálenější areály se vynechají."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "claim": {
+        "name": "Škoda k nahlášení"
+      }
+    },
+    "button": {
+      "claim_done": {
+        "name": "Škoda nahlášena"
+      }
+    },
+    "sensor": {
+      "clay": {
+        "name": "Jíly",
+        "state": {
+          "none": "Neohroženo",
+          "low": "Nízké ohrožení",
+          "medium": "Střední ohrožení",
+          "high": "Vysoké ohrožení"
+        }
+      },
+      "flood": {
+        "name": "Povodeň",
+        "state": {
+          "none": "Žádné známé riziko",
+          "commune": "V obci",
+          "address": "Na adrese"
+        }
+      },
+      "radon": {
+        "name": "Radon",
+        "state": {
+          "low": "Nízký potenciál",
+          "medium": "Střední potenciál",
+          "high": "Vysoký potenciál"
+        }
+      },
+      "seismic": {
+        "name": "Zemětřesení",
+        "state": {
+          "very_low": "Velmi slabá",
+          "low": "Slabá",
+          "moderate": "Mírná",
+          "medium": "Střední",
+          "strong": "Silná"
+        }
+      },
+      "other_risks": {
+        "name": "Další rizika"
+      },
+      "industrial_sites": {
+        "name": "Průmyslové areály"
+      },
+      "disaster_orders": {
+        "name": "Vyhlášky o přírodních katastrofách"
+      }
+    }
+  }
+}

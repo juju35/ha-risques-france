@@ -1,0 +1,100 @@
+{
+  "title": "Risques France",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mesto",
+        "description": "Vaš dom ili drugo mesto u Francuskoj. Koordinate se šalju službi Géorisques, državnoj službi Francuske za rizike, koja daje opštinu i njene rizike.",
+        "data": {
+          "location": "Mesto"
+        }
+      },
+      "reconfigure": {
+        "title": "Promena mesta",
+        "description": "Vaš dom ili drugo mesto u Francuskoj. Koordinate se šalju službi Géorisques, državnoj službi Francuske za rizike, koja daje opštinu i njene rizike.",
+        "data": {
+          "location": "Mesto"
+        }
+      }
+    },
+    "error": {
+      "not_in_france": "Géorisques tamo ne poznaje nijednu opštinu: pokriva samo Francusku.",
+      "cannot_connect": "Géorisques nije dostupan. Pokušajte kasnije."
+    },
+    "abort": {
+      "already_configured": "Ovo mesto je već podešeno.",
+      "reconfigure_successful": "Mesto je promenjeno."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Industrijski objekti",
+        "data": {
+          "radius": "Poluprečnik"
+        },
+        "data_description": {
+          "radius": "Dalji objekti se izostavljaju."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "claim": {
+        "name": "Šteta za prijavu"
+      }
+    },
+    "button": {
+      "claim_done": {
+        "name": "Šteta prijavljena"
+      }
+    },
+    "sensor": {
+      "clay": {
+        "name": "Glina",
+        "state": {
+          "none": "Nije izloženo",
+          "low": "Mala izloženost",
+          "medium": "Srednja izloženost",
+          "high": "Velika izloženost"
+        }
+      },
+      "flood": {
+        "name": "Poplava",
+        "state": {
+          "none": "Nema poznatog rizika",
+          "commune": "U opštini",
+          "address": "Na adresi"
+        }
+      },
+      "radon": {
+        "name": "Radon",
+        "state": {
+          "low": "Mali potencijal",
+          "medium": "Srednji potencijal",
+          "high": "Veliki potencijal"
+        }
+      },
+      "seismic": {
+        "name": "Zemljotresi",
+        "state": {
+          "very_low": "Veoma slaba",
+          "low": "Slaba",
+          "moderate": "Umerena",
+          "medium": "Srednja",
+          "strong": "Jaka"
+        }
+      },
+      "other_risks": {
+        "name": "Drugi rizici"
+      },
+      "industrial_sites": {
+        "name": "Industrijski objekti"
+      },
+      "disaster_orders": {
+        "name": "Odluke o prirodnim nepogodama"
+      }
+    }
+  }
+}
