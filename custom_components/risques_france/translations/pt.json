@@ -1,0 +1,100 @@
+{
+  "title": "Risques France",
+  "config": {
+    "step": {
+      "user": {
+        "title": "O lugar",
+        "description": "A sua casa ou outro lugar em França. As coordenadas são enviadas ao Géorisques, o serviço do Estado francês sobre os riscos, que indica o município e os seus riscos.",
+        "data": {
+          "location": "Lugar"
+        }
+      },
+      "reconfigure": {
+        "title": "Mudar o lugar",
+        "description": "A sua casa ou outro lugar em França. As coordenadas são enviadas ao Géorisques, o serviço do Estado francês sobre os riscos, que indica o município e os seus riscos.",
+        "data": {
+          "location": "Lugar"
+        }
+      }
+    },
+    "error": {
+      "not_in_france": "O Géorisques não conhece nenhum município aí: só abrange a França.",
+      "cannot_connect": "O Géorisques está inacessível. Tente mais tarde."
+    },
+    "abort": {
+      "already_configured": "Este lugar já está configurado.",
+      "reconfigure_successful": "O lugar foi mudado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Locais industriais",
+        "data": {
+          "radius": "Raio"
+        },
+        "data_description": {
+          "radius": "Os locais mais afastados ficam de fora."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "claim": {
+        "name": "Sinistro a declarar"
+      }
+    },
+    "button": {
+      "claim_done": {
+        "name": "Sinistro declarado"
+      }
+    },
+    "sensor": {
+      "clay": {
+        "name": "Argilas",
+        "state": {
+          "none": "Não exposto",
+          "low": "Exposição baixa",
+          "medium": "Exposição média",
+          "high": "Exposição alta"
+        }
+      },
+      "flood": {
+        "name": "Inundação",
+        "state": {
+          "none": "Nenhum risco conhecido",
+          "commune": "No município",
+          "address": "Na morada"
+        }
+      },
+      "radon": {
+        "name": "Radão",
+        "state": {
+          "low": "Potencial baixo",
+          "medium": "Potencial médio",
+          "high": "Potencial alto"
+        }
+      },
+      "seismic": {
+        "name": "Sismos",
+        "state": {
+          "very_low": "Muito baixa",
+          "low": "Baixa",
+          "moderate": "Moderada",
+          "medium": "Média",
+          "strong": "Forte"
+        }
+      },
+      "other_risks": {
+        "name": "Outros riscos"
+      },
+      "industrial_sites": {
+        "name": "Locais industriais"
+      },
+      "disaster_orders": {
+        "name": "Decretos de catástrofe natural"
+      }
+    }
+  }
+}

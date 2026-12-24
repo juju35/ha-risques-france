@@ -1,0 +1,100 @@
+{
+  "title": "Risques France",
+  "config": {
+    "step": {
+      "user": {
+        "title": "De plaats",
+        "description": "Uw huis of een andere plaats in Frankrijk. De coördinaten gaan naar Géorisques, de risicodienst van de Franse staat, die de gemeente en haar risico's geeft.",
+        "data": {
+          "location": "Plaats"
+        }
+      },
+      "reconfigure": {
+        "title": "De plaats wijzigen",
+        "description": "Uw huis of een andere plaats in Frankrijk. De coördinaten gaan naar Géorisques, de risicodienst van de Franse staat, die de gemeente en haar risico's geeft.",
+        "data": {
+          "location": "Plaats"
+        }
+      }
+    },
+    "error": {
+      "not_in_france": "Géorisques kent daar geen gemeente: de dienst dekt alleen Frankrijk.",
+      "cannot_connect": "Géorisques is niet bereikbaar. Probeer het later opnieuw."
+    },
+    "abort": {
+      "already_configured": "Deze plaats is al ingesteld.",
+      "reconfigure_successful": "De plaats is gewijzigd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Industriële locaties",
+        "data": {
+          "radius": "Straal"
+        },
+        "data_description": {
+          "radius": "Locaties verder weg worden weggelaten."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "claim": {
+        "name": "Schade te melden"
+      }
+    },
+    "button": {
+      "claim_done": {
+        "name": "Schade gemeld"
+      }
+    },
+    "sensor": {
+      "clay": {
+        "name": "Klei",
+        "state": {
+          "none": "Niet blootgesteld",
+          "low": "Lage blootstelling",
+          "medium": "Matige blootstelling",
+          "high": "Hoge blootstelling"
+        }
+      },
+      "flood": {
+        "name": "Overstroming",
+        "state": {
+          "none": "Geen bekend risico",
+          "commune": "In de gemeente",
+          "address": "Op het adres"
+        }
+      },
+      "radon": {
+        "name": "Radon",
+        "state": {
+          "low": "Laag potentieel",
+          "medium": "Matig potentieel",
+          "high": "Hoog potentieel"
+        }
+      },
+      "seismic": {
+        "name": "Aardbevingen",
+        "state": {
+          "very_low": "Zeer laag",
+          "low": "Laag",
+          "moderate": "Matig",
+          "medium": "Middelmatig",
+          "strong": "Sterk"
+        }
+      },
+      "other_risks": {
+        "name": "Andere risico's"
+      },
+      "industrial_sites": {
+        "name": "Industriële locaties"
+      },
+      "disaster_orders": {
+        "name": "Natuurrampbesluiten"
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "title": "Risques France",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Locul",
+        "description": "Casa dumneavoastră sau alt loc din Franța. Coordonatele sunt trimise la Géorisques, serviciul statului francez privind riscurile, care dă comuna și riscurile ei.",
+        "data": {
+          "location": "Loc"
+        }
+      },
+      "reconfigure": {
+        "title": "Schimbă locul",
+        "description": "Casa dumneavoastră sau alt loc din Franța. Coordonatele sunt trimise la Géorisques, serviciul statului francez privind riscurile, care dă comuna și riscurile ei.",
+        "data": {
+          "location": "Loc"
+        }
+      }
+    },
+    "error": {
+      "not_in_france": "Géorisques nu cunoaște nicio comună acolo: acoperă numai Franța.",
+      "cannot_connect": "Géorisques nu poate fi contactat. Încercați mai târziu."
+    },
+    "abort": {
+      "already_configured": "Acest loc este deja configurat.",
+      "reconfigure_successful": "Locul a fost schimbat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Situri industriale",
+        "data": {
+          "radius": "Rază"
+        },
+        "data_description": {
+          "radius": "Siturile mai îndepărtate sunt lăsate deoparte."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "claim": {
+        "name": "Daună de declarat"
+      }
+    },
+    "button": {
+      "claim_done": {
+        "name": "Daună declarată"
+      }
+    },
+    "sensor": {
+      "clay": {
+        "name": "Argile",
+        "state": {
+          "none": "Neexpus",
+          "low": "Expunere mică",
+          "medium": "Expunere medie",
+          "high": "Expunere mare"
+        }
+      },
+      "flood": {
+        "name": "Inundație",
+        "state": {
+          "none": "Niciun risc cunoscut",
+          "commune": "În comună",
+          "address": "La adresă"
+        }
+      },
+      "radon": {
+        "name": "Radon",
+        "state": {
+          "low": "Potențial mic",
+          "medium": "Potențial mediu",
+          "high": "Potențial mare"
+        }
+      },
+      "seismic": {
+        "name": "Cutremure",
+        "state": {
+          "very_low": "Foarte slabă",
+          "low": "Slabă",
+          "moderate": "Moderată",
+          "medium": "Medie",
+          "strong": "Puternică"
+        }
+      },
+      "other_risks": {
+        "name": "Alte riscuri"
+      },
+      "industrial_sites": {
+        "name": "Situri industriale"
+      },
+      "disaster_orders": {
+        "name": "Ordine de catastrofă naturală"
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "title": "Risques France",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Stedet",
+        "description": "Dit hjem eller et andet sted i Frankrig. Koordinaterne sendes til Géorisques, den franske stats tjeneste om risici, som giver kommunen og dens risici.",
+        "data": {
+          "location": "Sted"
+        }
+      },
+      "reconfigure": {
+        "title": "Skift sted",
+        "description": "Dit hjem eller et andet sted i Frankrig. Koordinaterne sendes til Géorisques, den franske stats tjeneste om risici, som giver kommunen og dens risici.",
+        "data": {
+          "location": "Sted"
+        }
+      }
+    },
+    "error": {
+      "not_in_france": "Géorisques kender ingen kommune dér: tjenesten dækker kun Frankrig.",
+      "cannot_connect": "Géorisques kan ikke nås. Prøv igen senere."
+    },
+    "abort": {
+      "already_configured": "Dette sted er allerede sat op.",
+      "reconfigure_successful": "Stedet er skiftet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Industrianlæg",
+        "data": {
+          "radius": "Radius"
+        },
+        "data_description": {
+          "radius": "Anlæg længere væk udelades."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "claim": {
+        "name": "Skade at anmelde"
+      }
+    },
+    "button": {
+      "claim_done": {
+        "name": "Skade anmeldt"
+      }
+    },
+    "sensor": {
+      "clay": {
+        "name": "Ler",
+        "state": {
+          "none": "Ikke udsat",
+          "low": "Lav udsættelse",
+          "medium": "Middel udsættelse",
+          "high": "Høj udsættelse"
+        }
+      },
+      "flood": {
+        "name": "Oversvømmelse",
+        "state": {
+          "none": "Ingen kendt risiko",
+          "commune": "I kommunen",
+          "address": "På adressen"
+        }
+      },
+      "radon": {
+        "name": "Radon",
+        "state": {
+          "low": "Lavt potentiale",
+          "medium": "Middel potentiale",
+          "high": "Højt potentiale"
+        }
+      },
+      "seismic": {
+        "name": "Jordskælv",
+        "state": {
+          "very_low": "Meget lav",
+          "low": "Lav",
+          "moderate": "Moderat",
+          "medium": "Middel",
+          "strong": "Stærk"
+        }
+      },
+      "other_risks": {
+        "name": "Andre risici"
+      },
+      "industrial_sites": {
+        "name": "Industrianlæg"
+      },
+      "disaster_orders": {
+        "name": "Bekendtgørelser om naturkatastrofe"
+      }
+    }
+  }
+}

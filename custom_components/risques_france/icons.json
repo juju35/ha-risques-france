@@ -1,0 +1,19 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "claim": { "default": "mdi:file-certificate-outline", "state": { "on": "mdi:file-alert-outline" } }
+    },
+    "button": {
+      "claim_done": { "default": "mdi:check" }
+    },
+    "sensor": {
+      "clay": { "default": "mdi:terrain" },
+      "flood": { "default": "mdi:home-flood" },
+      "radon": { "default": "mdi:radioactive" },
+      "seismic": { "default": "mdi:waveform" },
+      "other_risks": { "default": "mdi:home-alert-outline" },
+      "industrial_sites": { "default": "mdi:factory" },
+      "disaster_orders": { "default": "mdi:file-certificate-outline" }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "domain": "risques_france",
+  "name": "Risques France",
+  "after_dependencies": ["lovelace"],
+  "codeowners": ["@juju35"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/juju35/ha-risques-france",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/juju35/ha-risques-france/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

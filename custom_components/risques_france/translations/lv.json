@@ -1,0 +1,100 @@
+{
+  "title": "Risques France",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vieta",
+        "description": "Jūsu mājas vai cita vieta Francijā. Koordinātas tiek nosūtītas Géorisques, Francijas valsts risku dienestam, kas norāda pašvaldību un tās riskus.",
+        "data": {
+          "location": "Vieta"
+        }
+      },
+      "reconfigure": {
+        "title": "Mainīt vietu",
+        "description": "Jūsu mājas vai cita vieta Francijā. Koordinātas tiek nosūtītas Géorisques, Francijas valsts risku dienestam, kas norāda pašvaldību un tās riskus.",
+        "data": {
+          "location": "Vieta"
+        }
+      }
+    },
+    "error": {
+      "not_in_france": "Géorisques tur nezina nevienu pašvaldību: tas aptver tikai Franciju.",
+      "cannot_connect": "Géorisques nav sasniedzams. Mēģiniet vēlāk."
+    },
+    "abort": {
+      "already_configured": "Šī vieta jau ir iestatīta.",
+      "reconfigure_successful": "Vieta ir mainīta."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Rūpniecības objekti",
+        "data": {
+          "radius": "Rādiuss"
+        },
+        "data_description": {
+          "radius": "Tālākie objekti tiek izlaisti."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "claim": {
+        "name": "Jāpiesaka zaudējumi"
+      }
+    },
+    "button": {
+      "claim_done": {
+        "name": "Zaudējumi pieteikti"
+      }
+    },
+    "sensor": {
+      "clay": {
+        "name": "Māli",
+        "state": {
+          "none": "Nav pakļauts",
+          "low": "Zema pakļautība",
+          "medium": "Vidēja pakļautība",
+          "high": "Augsta pakļautība"
+        }
+      },
+      "flood": {
+        "name": "Plūdi",
+        "state": {
+          "none": "Nav zināma riska",
+          "commune": "Pašvaldībā",
+          "address": "Adresē"
+        }
+      },
+      "radon": {
+        "name": "Radons",
+        "state": {
+          "low": "Zems potenciāls",
+          "medium": "Vidējs potenciāls",
+          "high": "Augsts potenciāls"
+        }
+      },
+      "seismic": {
+        "name": "Zemestrīces",
+        "state": {
+          "very_low": "Ļoti vāja",
+          "low": "Vāja",
+          "moderate": "Mērena",
+          "medium": "Vidēja",
+          "strong": "Stipra"
+        }
+      },
+      "other_risks": {
+        "name": "Citi riski"
+      },
+      "industrial_sites": {
+        "name": "Rūpniecības objekti"
+      },
+      "disaster_orders": {
+        "name": "Rīkojumi par dabas katastrofām"
+      }
+    }
+  }
+}

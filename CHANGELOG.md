@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0 - 2026-12-24
+
+### Features
+
+- First version: the risks of a place in France from the public data of Géorisques, without any account
+- Natural disaster orders of the municipality, with the days left to declare a new one to the insurer
+- Clay, floods, radon and earthquakes on their scale, and the other risks of the official report
+- Industrial sites around, the nearest first
+- `custom:risques-card` and `custom:risques-mini-card`, shipped with the integration, in tiles or as a house over its ground
+- Illustrated village header, by day and by night
