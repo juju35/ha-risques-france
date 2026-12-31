@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-risques-france/main/custom_components/risques_france/brand/icon.png" alt="Risques France" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-risques-france">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 Home Assistant integration that follows **what can happen to a home in France**, from the public data of the State ([Géorisques](https://www.georisques.gouv.fr)), with Lovelace cards included: clay, floods, radon, earthquakes, industrial sites, and above all the **natural disaster orders** of your municipality, with the **days left to declare** a new one to your insurer.
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-risques-france&category=integration)
