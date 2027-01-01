@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "risques_france"
-VERSION: Final = "1.0.2"
+VERSION: Final = "1.0.3"
 
 # How far around the home the industrial sites are looked for, in kilometres.
 CONF_RADIUS: Final = "radius"
