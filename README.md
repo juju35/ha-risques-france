@@ -166,13 +166,6 @@ automation:
             to declare before {{ state_attr('binary_sensor.saint_exemple_claim_to_make', 'deadline') }}
 ```
 
-### How it works
-
-- **Marked** are: clay from a medium exposure, a flood risk at the address, a high radon potential, an earthquake zone from 3.
-- A risk is what Géorisques says of the place or of the municipality, not of your house: its foundations, its floor or its ventilation change everything.
-- **Industrial sites**: the classified sites (ICPE) at work; those closed or no longer classified are left out.
-- When a part of the answers fails, what was known stays; the rest is updated.
-
 ### Diagnostics
 
 **Settings → Devices & services → Risques France → ⋮ → Download diagnostics** gives the levels and the counts. The coordinates, the municipality, the sites and the orders are left out: the file can be attached to an issue.
@@ -242,6 +235,22 @@ Unfolded with its detail button (top right; click it again or anywhere outside t
 | Light | Dark |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-risques-france/main/screenshots/mini-card-zoom.png" alt="mini card unfolded" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-risques-france/main/screenshots/mini-card-zoom-dark.png" alt="mini card unfolded, dark theme" width="400"> |
+
+## How it works
+
+- **Marked** are: clay from a medium exposure, a flood risk at the address, a high radon potential, an earthquake zone from 3.
+- A risk is what Géorisques says of the place or of the municipality, not of your house: its foundations, its floor or its ventilation change everything.
+- **Industrial sites**: the classified sites (ICPE) at work; those closed or no longer classified are left out.
+- When a part of the answers fails, what was known stays; the rest is updated.
+
+To debug:
+
+```yaml
+logger:
+  default: warning
+  logs:
+    custom_components.risques_france: debug
+```
 
 ## Development
 
