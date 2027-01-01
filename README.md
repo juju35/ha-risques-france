@@ -130,6 +130,7 @@ illustration_theme: auto
 | `show_sites` | boolean | `true` | Both: the industrial sites |
 | `show_orders` | boolean | `true` | Both: the past orders |
 | `illustration` | boolean | `true` | Both: the illustrated header |
+| `animations` | boolean | `true` | Both: the animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | string | `auto` | Both: `auto` (Home Assistant's theme), `day` or `night` |
 | `zoom` | boolean | `true` | Mini card: the detail button |
 | `language` | string | Home Assistant's | Both: force a language of the card |

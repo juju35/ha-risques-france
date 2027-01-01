@@ -5,7 +5,7 @@ import { lang, t } from "./helpers.js";
 import { placesOf } from "./risk-data.js";
 
 // Options on by default (left out of the YAML while on).
-export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "show_others", "show_sites", "show_orders", "illustration", "zoom"];
+export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "show_others", "show_sites", "show_orders", "illustration", "animations", "zoom"];
 export const DEFAULTS = { illustration_theme: "auto", view: "tiles" };
 // The options whose name is said with a text of the card.
 const LABELS = { title: "ed_title", show_others: "others_name", show_sites: "sites_name", show_orders: "orders_name" };
@@ -33,7 +33,7 @@ export class RisquesCardEditor extends HTMLElement {
 
   _schema() {
     const tr = (k) => t(this._hass, this._config, k);
-    const toggles = ["show_title", "show_subtitle", "show_others", "show_sites", "show_orders", "illustration"];
+    const toggles = ["show_title", "show_subtitle", "show_others", "show_sites", "show_orders", "illustration", "animations"];
     if (this.constructor.mini) toggles.push("zoom");
     const places = [...placesOf(this._hass).values()].map(({ id, name }) => ({ value: id, label: name }));
     return [
